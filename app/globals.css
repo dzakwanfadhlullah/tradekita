@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-eb-garamond);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-ibm-plex-mono);
+  --color-canvas: #faf9f6;
+  --color-canvas-soft: #f4f1ea;
+  --color-paper: #ffffff;
+  --color-paper-warm: #fffdf8;
+  --color-ink: #0b0b0a;
+  --color-ink-soft: #2a2926;
+  --color-muted: #5e5b54;
+  --color-muted-light: #8a857b;
+  --color-line: #e7e1d7;
+  --color-line-soft: #f0ece4;
+  --color-line-strong: #d9d0c3;
+  --color-gold: #d8a600;
+  --color-gold-pale: #fff4be;
+  --color-gold-muted: #7a5c00;
+  --color-profit: #1b8f4d;
+  --color-profit-soft: #e7f6ee;
+  --color-loss: #c9342f;
+  --color-loss-soft: #fbeaea;
+  --shadow-paper: 0 18px 50px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.055);
+}
+
+:root {
+  color-scheme: light;
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --duration-reveal: 650ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: #faf9f6;
+  color: #0b0b0a;
+  font-family: var(--font-inter), Arial, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+button,
+a,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #a57c00;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #fff4be;
+  color: #0b0b0a;
+}
+
+.paper-card {
+  border: 1px solid #e7e1d7;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.04);
+}
+
+.editorial-rail {
+  position: relative;
+}
+
+.editorial-rail::before,
+.editorial-rail::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #f0ece4;
+  content: "";
+  pointer-events: none;
+}
+
+.editorial-rail::before {
+  left: 0;
+}
+
+.editorial-rail::after {
+  right: 0;
+}
+
+.dot-field {
+  background-image: radial-gradient(rgba(11, 11, 10, 0.16) 0.65px, transparent 0.65px);
+  background-size: 9px 9px;
+}
+
+.display-title {
+  font-family: var(--font-eb-garamond), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.balance {
+  text-wrap: balance;
+}
+
+.muted-grid {
+  background-image:
+    linear-gradient(#f0ece4 1px, transparent 1px),
+    linear-gradient(90deg, #f0ece4 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.reveal {
+  animation: reveal 600ms ease-out both;
+}
+
+.dot-drift {
+  animation: dotDrift 12s var(--ease-in-out) infinite;
+}
+
+.page-enter {
+  animation: pageEnter 350ms var(--ease-out) both;
+}
+
+.footer-link {
+  position: relative;
+}
+
+.footer-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.footer-link:hover::after,
+.footer-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.product-demo[data-demo-ready="true"]:not([data-demo-active="true"])
+  [data-demo-item] {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
+.product-demo[data-demo-active="true"] [data-demo-item] {
+  animation: demoItemIn 520ms var(--ease-out) both;
+}
+
+.product-demo[data-demo-active="true"] [data-demo-item]:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.product-demo[data-demo-active="true"] [data-demo-item]:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.product-demo[data-demo-active="true"] [data-demo-item]:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.product-demo [data-demo-chart] {
+  stroke-dasharray: 680;
+  stroke-dashoffset: 0;
+}
+
+.product-demo[data-demo-ready="true"]:not([data-demo-active="true"])
+  [data-demo-chart] {
+  stroke-dashoffset: 680;
+}
+
+.product-demo[data-demo-active="true"] [data-demo-chart] {
+  animation: chartDraw 1100ms var(--ease-out) 160ms both;
+}
+
+.product-demo [data-demo-bar] {
+  width: var(--demo-width);
+  transform-origin: left center;
+}
+
+.product-demo[data-demo-ready="true"]:not([data-demo-active="true"])
+  [data-demo-bar] {
+  transform: scaleX(0);
+}
+
+.product-demo[data-demo-active="true"] [data-demo-bar] {
+  animation: barGrow 780ms var(--ease-out) 180ms both;
+}
+
+.faq-content[data-state="open"] {
+  animation: accordionOpen 300ms var(--ease-out);
+}
+
+.faq-content[data-state="closed"] {
+  animation: accordionClose 220ms var(--ease-in-out);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dotDrift {
+  0%,
+  100% {
+    background-position: 0 0;
+  }
+
+  50% {
+    background-position: 3px 2px;
+  }
+}
+
+@keyframes demoItemIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes chartDraw {
+  from {
+    stroke-dashoffset: 680;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes accordionOpen {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes accordionClose {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .product-demo [data-demo-item],
+  .product-demo [data-demo-chart],
+  .product-demo [data-demo-bar] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .editorial-rail::before,
+  .editorial-rail::after {
+    display: none;
+  }
+}

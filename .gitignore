@@ -1,0 +1,27 @@
+node_modules
+.next
+out
+.vercel
+coverage
+.env*
+!.env.example
+*.log
+*.tsbuildinfo
+.DS_Store
+
+# Internal documentation and local notes
+docs/
+*.md
+
+# Local/private tooling
+.codex/
+*.local
+
+# Credentials and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Keep only optimized web assets in the repository
+public/images/hero/*-source.*

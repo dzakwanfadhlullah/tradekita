@@ -1,0 +1,119 @@
+.reveal,
+.stagger {
+  --motion-delay: 0ms;
+  --motion-distance: 16px;
+}
+
+.reveal[data-motion-ready="true"]:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: translate3d(0, var(--motion-distance), 0);
+}
+
+.reveal[data-variant="fade"][data-motion-ready="true"]:not(
+    [data-revealed="true"]
+  ) {
+  transform: none;
+}
+
+.reveal[data-variant="line"][data-motion-ready="true"]:not(
+    [data-revealed="true"]
+  ) {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.reveal[data-revealed="true"] {
+  animation: revealUp var(--duration-reveal, 650ms)
+    var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) var(--motion-delay) both;
+}
+
+.reveal[data-variant="fade"][data-revealed="true"] {
+  animation-name: revealFade;
+}
+
+.reveal[data-variant="line"][data-revealed="true"] {
+  animation-name: revealLine;
+}
+
+.stagger[data-motion-ready="true"]:not([data-revealed="true"]) > * {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+.stagger[data-revealed="true"] > * {
+  animation: revealUp 560ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1))
+    both;
+}
+
+.stagger[data-revealed="true"] > :nth-child(1) {
+  animation-delay: calc(var(--motion-delay) + 0 * var(--stagger, 70ms));
+}
+
+.stagger[data-revealed="true"] > :nth-child(2) {
+  animation-delay: calc(var(--motion-delay) + 1 * var(--stagger, 70ms));
+}
+
+.stagger[data-revealed="true"] > :nth-child(3) {
+  animation-delay: calc(var(--motion-delay) + 2 * var(--stagger, 70ms));
+}
+
+.stagger[data-revealed="true"] > :nth-child(4) {
+  animation-delay: calc(var(--motion-delay) + 3 * var(--stagger, 70ms));
+}
+
+.stagger[data-revealed="true"] > :nth-child(5) {
+  animation-delay: calc(var(--motion-delay) + 4 * var(--stagger, 70ms));
+}
+
+.stagger[data-revealed="true"] > :nth-child(6) {
+  animation-delay: calc(var(--motion-delay) + 5 * var(--stagger, 70ms));
+}
+
+.stagger[data-revealed="true"] > :nth-child(n + 7) {
+  animation-delay: calc(var(--motion-delay) + 6 * var(--stagger, 70ms));
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--motion-distance), 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes revealFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes revealLine {
+  from {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .stagger,
+  .stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
